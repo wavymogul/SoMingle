@@ -13,8 +13,9 @@ import {
 } from "lucide-react";
 import { EventCard } from "./EventCard";
 import { AppleMusicButton } from "./AppleMusicButton";
+import { SmartRecommendation } from "@/components/affect/smart-recommendation";
 import { nearestCity } from "@/lib/geo";
-import { rankEvents, type VibeProfile } from "@/lib/vibe";
+import { rankEvents, scoreEvent, type VibeProfile } from "@/lib/vibe";
 import type { EventRecord } from "@/lib/types";
 
 export function EventsBrowser() {
@@ -175,6 +176,15 @@ export function EventsBrowser() {
     return filtered.map((event) => ({ event, score: undefined }));
   }, [profile, vibeSort, filtered]);
 
+  // Top 3 matches across all events, for the "Top pick for your vibe" card.
+  const topPicks = useMemo(() => {
+    if (!profile) return [];
+    return events
+      .map((e) => ({ e, score: scoreEvent(profile, e) }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+  }, [profile, events]);
+
   return (
     <div>
       {statusMsg && (
@@ -272,6 +282,34 @@ export function EventsBrowser() {
               Connect your music to get events matched to your taste.
             </p>
           </div>
+        </div>
+      )}
+
+      {profile && topPicks.length > 0 && (
+        <div className="mb-6">
+          <SmartRecommendation
+            key={topPicks.map((p) => p.e.id).join("-")}
+            title="Top pick for your vibe"
+            defaultOpen
+            options={topPicks.map(({ e, score }) => ({
+              id: String(e.id),
+              label: e.title,
+              reason: (
+                <>
+                  <strong className="font-semibold text-white">{e.title}</strong>
+                  <br />
+                  {score}% vibe match · {[e.venue, e.city].filter(Boolean).join(", ")}
+                  {e.time ? ` · ${e.time}` : ""}
+                </>
+              ),
+              signal: score >= 85 ? 3 : score >= 70 ? 2 : score >= 50 ? 1 : 0,
+            }))}
+            acceptLabel={() => "I'm in"}
+            onAccept={(opt) => {
+              const ev = events.find((x) => String(x.id) === opt.id);
+              if (ev) setRsvpTarget(ev);
+            }}
+          />
         </div>
       )}
 
