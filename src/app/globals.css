@@ -143,3 +143,27 @@ input[type="range"]::-moz-range-thumb {
     animation: none !important;
   }
 }
+
+/*
+ * AffectUI theme tokens (src/components/affect). The components read these
+ * --aui-* variables, so mapping them here makes them match the SoMingle brand.
+ */
+:root.dark {
+  --aui-surface: rgba(255, 255, 255, 0.06);
+  --aui-subtle: rgba(255, 255, 255, 0.04);
+  --aui-overlay: #16162a;
+  --aui-ink: #f4f4f8;
+  --aui-muted: rgba(255, 255, 255, 0.55);
+  --aui-border: rgba(255, 255, 255, 0.1);
+  --aui-blue: #a855f7;
+  --aui-info: #ec4899;
+  --aui-purple: #c084fc;
+  --aui-success: #34d399;
+  --aui-focus: rgba(168, 85, 247, 0.7);
+}
+.ui-sr .ui-sr__btn--primary,
+.ui-sr .ui-sr__btn--primary:hover {
+  background: linear-gradient(120deg, #a855f7, #6366f1 40%, #ec4899);
+  box-shadow: 0 4px 14px -4px rgba(168, 85, 247, 0.6);
+  color: #ffffff !important;
+}

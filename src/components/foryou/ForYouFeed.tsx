@@ -15,6 +15,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { ExperiencesCarousel } from "./ExperiencesCarousel";
+import { TextReveal } from "../affect/text-reveal";
+import { NumberTicker } from "../affect/number-ticker";
 import type { VibeProfile } from "@/lib/vibe";
 
 /*
@@ -108,9 +110,13 @@ export function ForYouFeed() {
     <section className="lg:hidden">
       <div className="mx-auto max-w-md px-5 pt-24">
         {/* Greeting + mood */}
-        <h1 className="font-display text-3xl font-extrabold tracking-tight">
-          {greeting} 👋
-        </h1>
+        <TextReveal
+          key={greeting}
+          as="h1"
+          text={`${greeting} 👋`}
+          stagger={70}
+          className="font-display text-3xl font-extrabold tracking-tight"
+        />
         <p className="mt-1 text-sm text-white/55">How are you feeling today?</p>
         <div className="no-scrollbar -mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1">
           {MOODS.map((m) => {
@@ -275,15 +281,19 @@ export function ForYouFeed() {
               Journey <PreviewChip />
             </p>
             <div className="mt-4 grid grid-cols-4 gap-2 text-center">
-              {[
-                ["3", "New Connections"],
-                ["2", "New Communities"],
-                ["1", "Meaningful Meetup"],
-                ["+12%", "Trust Increase"],
-              ].map(([v, l]) => (
+              {(
+                [
+                  [3, "New Connections", ""],
+                  [2, "New Communities", ""],
+                  [1, "Meaningful Meetup", ""],
+                  [12, "Trust Increase", "+"],
+                ] as const
+              ).map(([v, l, pre]) => (
                 <div key={l}>
                   <p className="font-display text-xl font-bold text-brand-pink">
-                    {v}
+                    {pre}
+                    <NumberTicker value={v} delay={200} />
+                    {l === "Trust Increase" ? "%" : ""}
                   </p>
                   <p className="mt-1 text-[10px] leading-tight text-white/50">
                     {l}

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { ButtonLink } from "./ui/Button";
+import { TextReveal } from "./affect/text-reveal";
 
 const tags = [
   "Rooftop socials",
@@ -48,8 +49,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.05 }}
           className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl"
         >
-          Choose Your Vibe.
-          <br />
+          <TextReveal as="span" text="Choose Your Vibe." stagger={90} className="block" />
           <span className="gradient-text animate-shimmer">Find Your Tribe.</span>
         </motion.h1>
 

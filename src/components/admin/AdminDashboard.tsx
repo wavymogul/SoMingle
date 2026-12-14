@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { EventsAdmin } from "./EventsAdmin";
+import { NumberTicker } from "@/components/affect/number-ticker";
 import type { SurveyRecord, WaitlistRecord } from "@/lib/types";
 
 type AdminData = {
@@ -222,7 +223,9 @@ function StatCard({
       <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/5 ring-1 ring-white/10">
         <Icon size={18} className="text-brand-gold" />
       </div>
-      <div className="font-display text-3xl font-bold">{value}</div>
+      <div className="font-display text-3xl font-bold">
+        <NumberTicker value={value} />
+      </div>
       <div className="mt-1 text-sm text-white/55">{label}</div>
     </div>
   );
